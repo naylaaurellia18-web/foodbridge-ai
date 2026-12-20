@@ -36,6 +36,9 @@
       { id: 't2', name: 'TPS Matraman (contoh)',    lat: -6.2035, lon: 106.8645, area: 'Matraman, Jakarta Timur' },
       { id: 't3', name: 'TPS Duren Sawit (contoh)', lat: -6.2360, lon: 106.9190, area: 'Duren Sawit, Jakarta Timur' },
     ],
+    users: [
+      { id: 'u_admin', name: 'Administrator', username: 'admin', password: '123456', role: 'Admin' },
+    ],
   };
 
   function ensureSeed() {
@@ -106,15 +109,21 @@
     $('authPage').classList.remove('hidden');
     $('appPage').classList.add('hidden');
   }
-  function showApp() {
+  function showApp(startPage) {
     $('authPage').classList.add('hidden');
     $('appPage').classList.remove('hidden');
     const s = getSession();
+    if (!s) { showAuth(); return; }
     $('userName').textContent = s.name;
     $('userRole').textContent = s.role;
-    $('userAvatar').textContent = (s.name || 'U').trim().charAt(0).toUpperCase();
+    const av = (s.name || 'U').trim().charAt(0).toUpperCase();
+    $('userAvatar').textContent = av;
+    const ta = $('topAvatar'); if (ta) ta.textContent = av;
+    setDefaultTimes();
     renderAll();
-    navigate('beranda');
+    renderNotifBadge();
+    navigate(startPage || 'beranda');
+    startClock();
   }
 
   function bindAuth() {
@@ -735,6 +744,31 @@
   }
 
   // ---------- INIT ----------
+  // ---------- DEMO / AUTO-SEED FOR SCREENSHOTS ----------
+  function seedDemoData() {
+    ensureSeed();
+    // reset demo state for clean screenshots
+    save(K.surplus, []); save(K.logs, []); save(K.notif, []);
+    const now = Date.now();
+    const surplus = [
+      { id: uid(), food:'Nasi Box Ayam',     portions:40, produced:new Date(now-2*3600000).toISOString().slice(0,16), expiry:new Date(now+5*3600000).toISOString().slice(0,16),  condition:'LAYAK',       note:'Sisa event rapat', mbgId:'mbg1', mbgName:'Hotel Gran Melia (contoh donor)',          lat:-6.2006, lon:106.8456, status:'READY_TO_MATCH', createdAt:new Date(now-2*3600000).toISOString() },
+      { id: uid(), food:'Roti & Pastry',      portions:25, produced:new Date(now-3*3600000).toISOString().slice(0,16), expiry:new Date(now+8*3600000).toISOString().slice(0,16),  condition:'LAYAK',       note:'Sisa display pagi', mbgId:'mbg3', mbgName:'Supermarket Retail Cakung (contoh donor)', lat:-6.1850, lon:106.9420, status:'READY_TO_MATCH', createdAt:new Date(now-3*3600000).toISOString() },
+      { id: uid(), food:'Sayur & Lauk',        portions:30, produced:new Date(now-6*3600000).toISOString().slice(0,16), expiry:new Date(now-2*3600000).toISOString().slice(0,16),  condition:'TIDAK_LAYAK', note:'Basi/terlalu lama',  mbgId:'mbg2', mbgName:'Restoran Sederhana Matraman (contoh donor)',lat:-6.2006, lon:106.8616, status:'DISPOSED_TO_TPS', createdAt:new Date(now-4*3600000).toISOString() },
+    ];
+    save(K.surplus, surplus);
+    // run matching for first READY_TO_MATCH to create log+notif
+    const ready = surplus.find(s=>s.status==='READY_TO_MATCH');
+    let matched = null;
+    if (ready) matched = runMatching(ready.id);
+    // add a manual disposed log for the not-layak one for realism
+    const logs = load(K.logs, []);
+    const tps = nearestTps(surplus[2].lat, surplus[2].lon);
+    logs.unshift({ id: uid(), time:new Date(now-3.5*3600000).toISOString(), food:surplus[2].food, portions:surplus[2].portions, mbgName:surplus[2].mbgName, destType:'TPS', destName:tps?tps.name:'TPS', distanceKm:tps?haversineKm(surplus[2].lat,surplus[2].lon,tps.lat,tps.lon):null, status:'DISPOSED_TO_TPS', reason:'Kondisi tidak layak / kedaluwarsa', surplusId:surplus[2].id });
+    save(K.logs, logs);
+    pushNotif(`Surplus ${surplus[2].food} (${surplus[2].portions} porsi) tidak layak → ${tps?tps.name:'TPS'} (DISPOSED_TO_TPS).`, 'err');
+    return { matched, surplus: load(K.surplus,[]) };
+  }
+
   function init() {
     ensureSeed();
     bindAuth();
@@ -745,6 +779,26 @@
     setDefaultTimes();
     // hydrate aside counts on auth screen
     updateAsideCounts();
+
+    // auto demo mode for screenshots: ?demo=1 or #demo=page
+    const params = new URLSearchParams(location.search);
+    const hash = (location.hash||'').replace(/^#/, '');
+    const hashParams = new URLSearchParams(hash.includes('=') ? hash : '');
+    const demo = params.get('demo') === '1' || hashParams.get('demo') === '1' || hash.startsWith('demo');
+    if (demo) {
+      const s = { id:'u_admin', name:'Admin Demo', username:'admin', role:'Admin' };
+      setSession(s);
+      seedDemoData();
+      const p = params.get('page') || hashParams.get('page') || (hash.startsWith('demo-') ? hash.slice(5) : (hash.startsWith('demo=')? 'beranda' : 'beranda'));
+      showApp(p);
+      if (p === 'matching') {
+        refreshMatchSelect();
+        const sel = document.getElementById('matchSurplus');
+        if (sel && sel.options.length > 1) { sel.selectedIndex = 1; sel.dispatchEvent(new Event('change')); document.getElementById('btnRunMatch')?.click(); }
+      }
+      if (p === 'gis') { setTimeout(()=>{ try{ renderMap(); }catch(e){} }, 400); }
+      return;
+    }
 
     const s = getSession();
     if (s) { showApp(); renderNotifBadge(); } else showAuth();
