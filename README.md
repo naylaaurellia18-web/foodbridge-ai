@@ -72,7 +72,7 @@ npm run dev
 - UI: http://localhost:5173 (proxy `/api` -> `localhost:8000`)
 
 ### 3) Demo statis + backend ringan di Vercel (tanpa Docker)
-Demo statis ada di `website-statis/`. Jika di-deploy ke Vercel, folder `website-statis/api/` otomatis menjadi serverless functions Python:
+Demo statis ada di `website-statis/`. Jika di-deploy ke Vercel, folder `website-statis/api/` otomatis menjadi serverless functions Node.js:
 
 - `GET /api/health` — pengecekan service
 - `GET /api/state` — ambil state bersama (donor, panti, surplus, log, dsb.)
@@ -80,7 +80,7 @@ Demo statis ada di `website-statis/`. Jika di-deploy ke Vercel, folder `website-
 
 `app.js` memakai localStorage sebagai cache, lalu sinkron ke `/api/state` saat tersedia. Akun/login tetap disimpan per-browser (tidak ikut tersinkron).
 
-Catatan: penyimpanan serverless memakai file `/tmp` sehingga bersifat sementara per instance. Untuk data permanen lintas instance, tambahkan Vercel KV/Postgres lalu sesuaikan `website-statis/api/_store.py`.
+Catatan: penyimpanan serverless memakai file `/tmp` sehingga bersifat sementara per instance. Untuk data permanen lintas instance, tambahkan Vercel KV/Postgres lalu sesuaikan `website-statis/lib/state-store.js`.
 
 GitHub Pages tetap bisa memakai demo statis tanpa API; sinkronisasi dilewati bila endpoint `/api/state` tidak ada.
 
