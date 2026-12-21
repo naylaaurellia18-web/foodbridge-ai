@@ -41,18 +41,25 @@ foodbridge-ai/
 Tabel: `users`, `mbg_donors`, `food_surplus`, `recipients`, `tps_locations`, `pending_matching`, `distribution_logs`.
 
 Seed otomatis (saat DB kosong):
-- 3 MBG: MBG Madiun Kota, MBG Kartoharjo, MBG Taman
-- 5 panti: Bina Kasih, Nur Hidayah, Al-Ikhlas, Harapan, Anak Mandiri (kapasitas & kebutuhan)
-- 3 TPS: Winongo, Klegen, Manisrejo
+- 4 SPPG/dapur MBG (demo) di Jakarta Timur: Cakung, Rawamangun, Duren Sawit, Makasar
+- 5 panti di Jakarta Timur (koordinat publik; kapasitas & kebutuhan contoh)
+- 3 TPS contoh di Jakarta Timur: Cakung, Matraman, Duren Sawit
+
+Jika DB lokal lama masih berisi seed Madiun, hapus `backend/foodbridge.db` lalu jalankan ulang backend agar seed terbaru dipakai.
 
 ## Cara Menjalankan
 
-### 1) Backend (FastAPI)
+### 1) Backend (FastAPI) — tanpa Docker
 ```bash
 cd D:\foodbridge-ai
 python -m pip install -r requirements.txt
 python -m uvicorn backend.main:app --reload --port 8000
 ```
+Atau jalankan langsung:
+- `run_backend_local.cmd` (CMD), atau
+- `run_backend_local.ps1` (PowerShell)
+
+Tidak memerlukan Docker / docker-compose. Backend memakai SQLite file `backend/foodbridge.db`.
 - API: http://localhost:8000
 - Swagger docs: http://localhost:8000/docs
 
@@ -63,6 +70,19 @@ npm install
 npm run dev
 ```
 - UI: http://localhost:5173 (proxy `/api` -> `localhost:8000`)
+
+### 3) Demo statis + backend ringan di Vercel (tanpa Docker)
+Demo statis ada di `website-statis/`. Jika di-deploy ke Vercel, folder `website-statis/api/` otomatis menjadi serverless functions Python:
+
+- `GET /api/health` — pengecekan service
+- `GET /api/state` — ambil state bersama (donor, panti, surplus, log, dsb.)
+- `POST /api/state` — simpan state bersama
+
+`app.js` memakai localStorage sebagai cache, lalu sinkron ke `/api/state` saat tersedia. Akun/login tetap disimpan per-browser (tidak ikut tersinkron).
+
+Catatan: penyimpanan serverless memakai file `/tmp` sehingga bersifat sementara per instance. Untuk data permanen lintas instance, tambahkan Vercel KV/Postgres lalu sesuaikan `website-statis/api/_store.py`.
+
+GitHub Pages tetap bisa memakai demo statis tanpa API; sinkronisasi dilewati bila endpoint `/api/state` tidak ada.
 
 ## Alur End-to-End
 1. **Input MBG** — `POST /surplus` (donor, nama, porsi, waktu produksi, expiry, lat/lon opsional).

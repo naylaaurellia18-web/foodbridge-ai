@@ -14,7 +14,44 @@
     surplus:'fb_surplus', logs:'fb_logs', notif:'fb_notif', alloc:'fb_alloc'
   };
   const load = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? def; } catch { return def; } };
-  const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  let pushTimer;
+  const save = (k, v) => { localStorage.setItem(k, JSON.stringify(v)); schedulePush(); };
+  const SYNC_KEYS = Object.values(K).filter(k => k !== K.session);
+
+  function stateSnapshot(){
+    const state = {};
+    SYNC_KEYS.forEach(k => { state[k] = load(k, null); });
+    return state;
+  }
+  async function pushServerState(){
+    if (typeof fetch === 'undefined') return;
+    try {
+      await fetch('/api/state', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ state: stateSnapshot(), updatedAt: nowIso() }),
+      });
+    } catch (_) {}
+  }
+  function schedulePush(){
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushServerState, 500);
+  }
+  async function pullServerState(){
+    if (typeof fetch === 'undefined') return;
+    try {
+      const res = await fetch('/api/state', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const state = data && data.state;
+      if (!state) return;
+      const serverAt = Date.parse(data.updatedAt || '') || 0;
+      const localAt = Number(localStorage.getItem('fb_state_at') || 0);
+      if (serverAt && serverAt < localAt) { pushServerState(); return; }
+      SYNC_KEYS.forEach(k => { if (state[k] !== undefined) localStorage.setItem(k, JSON.stringify(state[k])); });
+      localStorage.setItem('fb_state_at', String(serverAt || Date.now()));
+    } catch (_) {}
+  }
 
   const SEED = {
     mbg: [
@@ -519,16 +556,22 @@
   }
 
   function startClock(){
-    const tick=()=>{ const el=$('clockNow'); if(el) el.textContent=new Date().toLocaleString('id-ID'); };
+    const tick=()=>{ const el=$('liveClock'); if(el) el.textContent=new Date().toLocaleString('id-ID'); };
     tick(); clearInterval(window._fbClock); window._fbClock=setInterval(tick, 1000);
   }
 
   function renderAll(){ renderStats(); renderLogs(); renderSurplusTable(); refreshMatchSelect(); renderPanti(); renderTps(); renderUsers(); renderNotif(); renderNotifBadge(); renderMarkers(); }
 
   // ---------- INIT ----------
-  ensureSeed();
-  bindAuth();
-  bindForms();
-  const session = getSession();
-  if(session) showApp(); else showAuth();
+  async function boot(){
+    ensureSeed();
+    await pullServerState();
+    ensureSeed();
+    bindAuth();
+    bindForms();
+    const session = getSession();
+    if(session) showApp(); else showAuth();
+    pushServerState();
+  }
+  boot();
 })();

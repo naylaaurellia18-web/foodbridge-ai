@@ -121,35 +121,36 @@ def _seed(cur):
         ],
     )
 
-    # 3 MBG donors (Madiun area coordinates)
+    # 4 SPPG/dapur MBG contoh di Jakarta Timur, dekat sebaran panti pada peta GIS
     cur.executemany(
         "INSERT INTO mbg_donors (name, address, lat, lon, contact) VALUES (?, ?, ?, ?, ?)",
         [
-            ("MBG Madiun Kota", "Jl. Pahlawan No. 10, Madiun", -7.6298, 111.5239, "0812-1111-0001"),
-            ("MBG Kartoharjo", "Jl. Letjen S. Parman, Madiun", -7.6155, 111.5335, "0812-1111-0002"),
-            ("MBG Taman", "Jl. Raya Taman, Madiun", -7.6450, 111.5100, "0812-1111-0003"),
+            ("SPPG Cakung (demo)", "Cakung, Jakarta Timur", -6.1830, 106.9485, "0812-1000-0001"),
+            ("SPPG Rawamangun (demo)", "Pulo Gadung / Rawamangun, Jakarta Timur", -6.1955, 106.8865, "0812-1000-0002"),
+            ("SPPG Duren Sawit (demo)", "Duren Sawit, Jakarta Timur", -6.2355, 106.9145, "0812-1000-0003"),
+            ("SPPG Makasar (demo)", "Makasar / Halim, Jakarta Timur", -6.2645, 106.8805, "0812-1000-0004"),
         ],
     )
 
-    # 5 panti asuhan (capacity = max portions can take now, need = portions needed)
+    # 5 panti asuhan nyata di Jakarta Timur (koordinat publik; kapasitas/kebutuhan contoh)
     cur.executemany(
         "INSERT INTO recipients (name, address, lat, lon, capacity, need, contact) VALUES (?, ?, ?, ?, ?, ?, ?)",
         [
-            ("Panti Asuhan Bina Kasih", "Jl. Yos Sudarso 5, Madiun", -7.6325, 111.5180, 80, 60, "0813-2001"),
-            ("Panti Asuhan Nur Hidayah", "Jl. Cokroaminoto 12, Madiun", -7.6200, 111.5280, 50, 45, "0813-2002"),
-            ("Panti Asuhan Al-Ikhlas", "Jl. Diponegoro 30, Madiun", -7.6400, 111.5400, 120, 30, "0813-2003"),
-            ("Panti Sosial Harapan", "Jl. Salak 8, Madiun", -7.6100, 111.5050, 40, 40, "0813-2004"),
-            ("Lembaga Anak Mandiri", "Jl. Veteran 22, Madiun", -7.6500, 111.5300, 100, 80, "0813-2005"),
+            ("Panti Istana Yatim YDKJT (Cakung)", "Jl. Tambun Rengas, Cakung Timur, Jakarta Timur", -6.176129, 106.962438, 120, 60, "0813-2001"),
+            ("Panti Yatim & Dhuafa Mizan Amanah (Pondok Bambu)", "Pondok Bambu, Duren Sawit, Jakarta Timur", -6.23770, 106.90516, 80, 50, "0813-2002"),
+            ("PYI Yatim & Zakat Cab. Kebon Pala Halim", "Kebon Pala, Makasar, Jakarta Timur", -6.26690, 106.88282, 100, 80, "0813-2003"),
+            ("Panti Yatim Indonesia Cab. Rawamangun", "Rawamangun, Pulo Gadung, Jakarta Timur", -6.19289, 106.88584, 60, 40, "0813-2004"),
+            ("Panti Yatim Indonesia Cab. Duren Sawit", "Duren Sawit, Jakarta Timur", -6.23430, 106.91630, 150, 70, "0813-2005"),
         ],
     )
 
-    # 3 TPS
+    # 3 TPS contoh di Jakarta Timur
     cur.executemany(
         "INSERT INTO tps_locations (name, address, lat, lon) VALUES (?, ?, ?, ?)",
         [
-            ("TPS Winongo", "Kel. Winongo, Madiun", -7.6355, 111.5120),
-            ("TPS Klegen", "Kel. Klegen, Madiun", -7.6250, 111.5450),
-            ("TPS Manisrejo", "Kel. Manisrejo, Madiun", -7.6550, 111.5200),
+            ("TPS Cakung (contoh)", "Cakung, Jakarta Timur", -6.1835, 106.9475),
+            ("TPS Matraman (contoh)", "Matraman, Jakarta Timur", -6.2035, 106.8645),
+            ("TPS Duren Sawit (contoh)", "Duren Sawit, Jakarta Timur", -6.2360, 106.9190),
         ],
     )
 
