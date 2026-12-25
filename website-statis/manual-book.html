@@ -53,10 +53,10 @@
   <div class="meta">
     <div class="k">URL Aplikasi (demo)</div><div class="v"><a href="https://website-statis-ten.vercel.app/">https://website-statis-ten.vercel.app/</a> (Vercel) &middot; <a href="https://naylaaurellia18-web.github.io/foodbridge-ai/">GitHub Pages</a></div>
     <div class="k">Repository</div><div class="v"><a href="https://github.com/naylaaurellia18-web/foodbridge-ai">https://github.com/naylaaurellia18-web/foodbridge-ai</a></div>
-    <div class="k">Versi</div><div class="v">1.3 (Demo Statis + sinkron state) &middot; 2026</div>
+    <div class="k">Versi</div><div class="v">1.4 (Sinkron state permanen via Turso) &middot; 2026</div>
     <div class="k">Platform</div><div class="v">Web (responsif/mobile-friendly) &mdash; demo HTML/CSS/JS</div>
   </div>
-  <div class="note"><strong>Catatan:</strong> Aplikasi ini adalah <strong>demo statis</strong> (tanpa backend database permanen). Data disimpan di <em>localStorage</em> browser; pada deployment Vercel data juga disinkronkan lewat endpoint <code>/api/state</code> (penyimpanan sementara <code>/tmp</code>). Untuk uji penuh, hapus data localStorage browser terlebih dahulu.</div>
+  <div class="note"><strong>Catatan:</strong> Aplikasi berbasis <strong>SPA statis</strong> dengan sinkron state bersama. Data disimpan di <em>localStorage</em> browser sebagai cache, lalu disinkronkan lewat endpoint <code>/api/state</code> ke <strong>Turso</strong> (database permanen) pada deployment Vercel. Status penyimpanan dicek di <code>/api/health</code>. Akun/login tetap disimpan per-browser. Untuk uji ulang dari awal, hapus data localStorage browser.</div>
 </section>
 
 <div class="toc" id="toc">
@@ -243,14 +243,14 @@
 <ul>
   <li><strong>Front-end:</strong> HTML + CSS + JavaScript murni, 1 halaman (<code>index.html</code>).</li>
   <li><strong>Peta:</strong> Leaflet + OpenStreetMap (CDN). Jarak dihitung dengan rumus <em>Haversine</em>.</li>
-  <li><strong>Penyimpanan demo:</strong> <code>localStorage</code> browser; deployment Vercel memiliki endpoint <code>/api/state</code> (Node.js serverless, file <code>/tmp</code>) untuk sinkronisasi state sederhana.</li>
+  <li><strong>Penyimpanan state:</strong> <code>localStorage</code> browser sebagai cache; deployment Vercel memakai endpoint <code>/api/state</code> (Node.js serverless) yang menyimpan state permanen ke <strong>Turso</strong> (<code>fb_state</code>), dengan fallback Vercel KV / file <code>/tmp</code> bila env tidak tersedia. Cek <code>/api/health</code> untuk status <code>storage.mode</code>.</li>
   <li><strong>Backend lokal (opsional, tanpa Docker):</strong> FastAPI + SQLite &mdash; jalankan <code>run_backend_local.cmd</code> / <code>.ps1</code> (lihat README).</li>
   <li><strong>Keamanan demo:</strong> akun &amp; OTP disederhanakan untuk keperluan demo/presentasi (bukan produksi).</li>
 </ul>
 
 <div class="footer">
   <div>FoodBridge AI &middot; Manual Book v1.3</div>
-  <div>Demo Statis (localStorage + Vercel state API)</div>
+  <div>SPA Statis (localStorage + Vercel state API + Turso)</div>
 </div>
 
 </div>
