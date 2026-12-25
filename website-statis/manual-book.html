@@ -1,104 +1,119 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manual Book - FoodBridge AI</title>
-<style>
-  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
-  :root{--g:#1f7a45;--g2:#2f9a5a;--ink:#1f2d27;--muted:#5a6e66;--line:#dbe6e0;--soft:#f4faf7;}
-  *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;margin:0;font-size:11.5pt;}
-  .cover{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:10px 6px 20px;border-bottom:4px solid var(--g);page-break-after:always;}
-  .badge{display:inline-block;background:#e8f5ee;color:var(--g);font-weight:700;font-size:10pt;padding:6px 12px;border-radius:999px;letter-spacing:.3px;margin-bottom:18px}
-  h1{font-size:30pt;line-height:1.15;margin:0 0 10px;color:#183f2d} h1 span{color:var(--g2)}
-  .sub{font-size:13pt;color:var(--muted);margin:0 0 28px;max-width:640px}
-  .meta{display:grid;grid-template-columns:180px 1fr;gap:8px 14px;max-width:640px;font-size:10.5pt;margin-top:10px}
-  .meta .k{color:var(--muted);font-weight:700}.meta .v{color:var(--ink);word-break:break-word}
-  .meta a{color:#1a6a9a;text-decoration:none}
-  .footer-cover{margin-top:40px;font-size:9.5pt;color:#7a8a84}
-  h2{color:#183f2d;font-size:15pt;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid #dfeee7}
-  h3{color:#245a3f;font-size:12pt;margin:16px 0 6px}
-  p{margin:7px 0} ul,ol{margin:6px 0 10px 20px} li{margin:4px 0}
-  .box{background:var(--soft);border:1px solid #d6e9df;border-left:5px solid var(--g2);padding:10px 14px;border-radius:6px;margin:10px 0}
-  .warn{background:#fffaf0;border:1px solid #f2e3b8;border-left:5px solid #e0a82e;padding:10px 14px;border-radius:6px;margin:10px 0}
-  .role{border:1px solid #d9e8e1;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fbfefd}
-  .role-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-  .role-tag{display:inline-block;background:#e8f5ee;color:#1f7a45;font-weight:700;font-size:9.5pt;padding:4px 10px;border-radius:999px}
-  table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:10.2pt}
-  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
-  th{background:#eef7f2;color:#1e4d37} tr:nth-child(even){background:#fbfefd}
-  code{background:#f1f5f3;padding:1px 5px;border-radius:4px;font-size:10pt}
-  .shot{border:1px dashed #9bb8a9;background:#f7fbf9;color:#6a7e75;padding:18px 14px;border-radius:8px;margin:10px 0 16px;font-size:10pt}
-  .shot b{color:#2f6a50}
-  .small{font-size:9.8pt;color:var(--muted)}
-  .toc a{color:#1e5f3d;text-decoration:none}
-  .pagebreak{page-break-before:always}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Book - FoodBridge AI</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+    :root { --ink:#1f2f28; --muted:#5a6e66; --green:#1f7a55; --green2:#2f9b6a; --line:#d9e5df; --soft:#f5faf7; --soft2:#f3f8f5; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Segoe UI", Arial, Helvetica, sans-serif; color:var(--ink); line-height:1.6; font-size:11.2pt; background:#eef3f1; }
+    .page { max-width: 210mm; margin: 18px auto; background:#fff; padding: 18mm 16mm 20mm 16mm; box-shadow:0 8px 28px rgba(0,0,0,.08); }
+    .cover { border:1px solid #cfe3d8; background:linear-gradient(180deg,#f3fbf7 0%, #ffffff 60%); border-radius:14px; padding:28px 28px 24px; margin-bottom:26px; page-break-inside:avoid; }
+    .badge { display:inline-block; background:#e6f5ee; color:#1f6a4a; border:1px solid #cfe6da; font-weight:700; font-size:9.5pt; padding:5px 12px; border-radius:999px; letter-spacing:.3px; }
+    h1 { margin:14px 0 6px; font-size:30pt; line-height:1.15; color:#1f5a45; }
+    h1 span { color:#2aa06f; }
+    .sub { font-size:12.5pt; color:#3d5b50; margin:0 0 16px; font-weight:600; }
+    .meta { display:grid; grid-template-columns: 170px 1fr; gap:6px 14px; margin-top:18px; font-size:10.2pt; }
+    .meta .k { color:var(--muted); font-weight:700; } .meta .v { color:var(--ink); word-break:break-word; }
+    .note { margin-top:16px; padding:12px 14px; background:#f6fbf8; border:1px solid #dbece4; border-left:5px solid #2f9b6a; border-radius:8px; font-size:10pt; color:#3f5a50; }
+    h2 { font-size:15pt; color:#1f5f48; margin:26px 0 10px; padding-bottom:6px; border-bottom:2px solid #dbe9e3; page-break-after:avoid; }
+    h3 { font-size:12pt; color:#255a47; margin:16px 0 8px; page-break-after:avoid; }
+    p { margin:8px 0; } ul,ol { margin:8px 0 10px 22px; padding:0; } li { margin:5px 0; }
+    table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:10pt; page-break-inside:auto; }
+    th,td { border:1px solid var(--line); padding:9px 10px; vertical-align:top; text-align:left; }
+    th { background:#eef6f2; color:#244f40; font-weight:700; } tr { page-break-inside:avoid; }
+    .toc { border:1px solid var(--line); border-radius:10px; padding:14px 18px; background:#fbfefd; page-break-inside:avoid; }
+    .toc ol { margin:6px 0 0 20px; } .toc a { color:#1f6a4a; text-decoration:none; } .toc a:hover { text-decoration:underline; }
+    .pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:9pt; font-weight:700; background:#eaf6f0; color:#1f6a4a; border:1px solid #cfe4d9; }
+    .role { border:1px solid #dbe8e2; border-radius:12px; padding:14px 16px; margin:12px 0; background:#fbfefd; page-break-inside:avoid; }
+    .role-head { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+    .role-tag { display:inline-block; background:#2f9b6a; color:#fff; font-weight:800; font-size:8.8pt; padding:4px 10px; border-radius:999px; letter-spacing:.3px; }
+    .flow { border:1px solid var(--line); background:var(--soft); border-radius:10px; padding:14px 16px; margin:10px 0 14px; page-break-inside:avoid; }
+    .flow ol { margin:0 0 0 20px; } .steps { counter-reset: step; list-style:none; margin-left:0; }
+    .steps li { counter-increment: step; margin:10px 0; padding-left:42px; position:relative; min-height:28px; }
+    .steps li::before { content: counter(step); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%; background:#2f9b6a; color:#fff; font-weight:700; font-size:10pt; line-height:28px; text-align:center; }
+    .shot { margin:10px 0 18px; padding:10px; border:1px solid var(--line); border-radius:10px; background:#fbfefd; page-break-inside:avoid; }
+    .shot img { width:100%; height:auto; display:block; border:1px solid #d7e6df; border-radius:6px; background:#f2f6f4; }
+    .shot b { display:block; color:#2a5a49; font-size:10pt; margin-bottom:6px; }
+    .small { font-size:9.5pt; color:var(--muted); } code { background:#f1f5f3; padding:1px 5px; border-radius:4px; font-family:Consolas,monospace; font-size:9.5pt; }
+    .footer { margin-top:26px; padding-top:10px; border-top:1px solid var(--line); font-size:9pt; color:#6a7a74; display:flex; justify-content:space-between; gap:10px; }
+    .avoid-break { page-break-inside:avoid; }
+    @media print { body { background:#fff; } .page { margin:0; max-width:none; box-shadow:none; padding:0; } a { color:#1f6a4a; } }
+  </style>
 </head>
 <body>
+<div class="page">
 
 <section class="cover">
-  <div><span class="badge">MANUAL BOOK APLIKASI ? DEMO STATIS</span></div>
+  <div><span class="badge">MANUAL BOOK APLIKASI - DEMO STATIS</span></div>
   <h1>FoodBridge <span>AI</span></h1>
   <p class="sub">Manual Book Aplikasi &middot; Sistem Redistribusi Surplus Makanan Berbasis GIS &amp; AI Matching</p>
   <div class="meta">
-    <div class="k">URL Aplikasi (demo)</div><div class="v"><a href="https://naylaaurellia18-web.github.io/foodbridge-ai/">https://naylaaurellia18-web.github.io/foodbridge-ai/</a></div>
+    <div class="k">URL Aplikasi (demo)</div><div class="v"><a href="https://website-statis-ten.vercel.app/">https://website-statis-ten.vercel.app/</a> (Vercel) &middot; <a href="https://naylaaurellia18-web.github.io/foodbridge-ai/">GitHub Pages</a></div>
     <div class="k">Repository</div><div class="v"><a href="https://github.com/naylaaurellia18-web/foodbridge-ai">https://github.com/naylaaurellia18-web/foodbridge-ai</a></div>
-    <div class="k">Versi</div><div class="v">1.2 (Demo Statis) &middot; 2026</div>
-    <div class="k">Platform</div><div class="v">Web (responsif/mobile-friendly) &middot; HTML + CSS + JavaScript (localStorage)</div>
+    <div class="k">Versi</div><div class="v">1.3 (Demo Statis + sinkron state) &middot; 2026</div>
+    <div class="k">Platform</div><div class="v">Web (responsif/mobile-friendly) &mdash; demo HTML/CSS/JS</div>
   </div>
-  <div class="footer-cover">FoodBridge AI &mdash; menyelamatkan surplus makanan agar sampai ke yang membutuhkan.</div>
+  <div class="note"><strong>Catatan:</strong> Aplikasi ini adalah <strong>demo statis</strong> (tanpa backend database permanen). Data disimpan di <em>localStorage</em> browser; pada deployment Vercel data juga disinkronkan lewat endpoint <code>/api/state</code> (penyimpanan sementara <code>/tmp</code>). Untuk uji penuh, hapus data localStorage browser terlebih dahulu.</div>
 </section>
 
-<h2>Daftar Isi</h2>
-<ol class="toc">
-  <li><a href="#s1">Tentang Aplikasi</a></li>
-  <li><a href="#s2">Cara Membuka Aplikasi</a></li>
-  <li><a href="#s3">Akun &amp; Peran Pengguna</a></li>
-  <li><a href="#s4">Panduan per Peran (Langkah Demi Langkah)</a></li>
-  <li><a href="#s5">Alur Sistem (End-to-End)</a></li>
-  <li><a href="#s6">Parameter AI Matching (Weighted Scoring)</a></li>
-  <li><a href="#s7">Daftar Menu &amp; Fungsinya</a></li>
-  <li><a href="#s8">Data Seed Awal</a></li>
-  <li><a href="#s9">Tangkapan Layar Antarmuka (Screenshot)</a></li>
-  <li><a href="#s10">Troubleshooting / FAQ</a></li>
-  <li><a href="#s11">Catatan Teknis</a></li>
-</ol>
+<div class="toc" id="toc">
+  <h2 style="margin-top:0;border-bottom:none;padding-bottom:0">Daftar Isi</h2>
+  <ol>
+    <li><a href="#s1">Tentang Aplikasi</a></li>
+    <li><a href="#s2">Cara Membuka Aplikasi</a></li>
+    <li><a href="#s3">Akun &amp; Peran Pengguna</a></li>
+    <li><a href="#s4">Panduan per Peran (Langkah Demi Langkah)</a></li>
+    <li><a href="#s5">Alur Sistem (End-to-End)</a></li>
+    <li><a href="#s6">Parameter AI Matching (Weighted Scoring)</a></li>
+    <li><a href="#s7">Daftar Menu &amp; Fungsinya</a></li>
+    <li><a href="#s8">Data Seed Awal</a></li>
+    <li><a href="#s9">Tangkapan Layar Antarmuka</a></li>
+    <li><a href="#s10">Troubleshooting / FAQ</a></li>
+    <li><a href="#s11">Catatan Teknis</a></li>
+  </ol>
+</div>
 
 <h2 id="s1">1. Tentang Aplikasi</h2>
-<p>FoodBridge AI adalah aplikasi web yang menghubungkan <strong>surplus makanan dari hotel, restoran, atau retail</strong> dengan pihak yang membutuhkan secara cepat. Sistem mengecek kelayakan pangan (layak/tidak layak &amp; kedaluwarsa): jika tidak layak/expired, surplus otomatis dialihkan ke <strong>TPS terdekat</strong> (perhitungan jarak Haversine/GIS). Jika layak, <strong>AI Matching</strong> memberi skor dan memilih penerima (panti asuhan) terbaik berdasarkan bobot urgensi kedaluwarsa, jarak, kebutuhan, dan kapasitas distribusi. Seluruh keputusan tercatat pada log distribusi yang transparan.</p>
-<div class="box"><strong>Fitur utama:</strong> login/register per peran, filter kelayakan otomatis, AI Matching (top-3 + auto pilih), Peta GIS (Leaflet/OpenStreetMap), kelola data donor/panti/TPS, notifikasi, ganti kata sandi, dan riwayat log distribusi.</div>
+<p><strong>FoodBridge AI</strong> adalah aplikasi web yang menghubungkan <strong>surplus makanan dari SPPG/dapur MBG</strong> dengan pihak yang membutuhkan (panti/komunitas) secara aman dan tepat sasaran. Sistem memfilter kelayakan makanan, mengarahkan makanan tidak layak ke TPS terdekat, mencocokkan makanan layak ke penerima prioritas dengan <strong>AI Matching berbasis GIS (Haversine)</strong>, menugaskan kurir, dan memverifikasi serah-terima dengan <strong>OTP</strong>.</p>
+<ul>
+  <li>Mencegah <em>food waste</em> dengan redistribusi makanan layak.</li>
+  <li>Memastikan makanan kedaluwarsa/tidak layak dibuang aman ke TPS.</li>
+  <li>Transparan: setiap keputusan tercatat di <strong>Riwayat Log</strong> + Notifikasi.</li>
+</ul>
 
 <h2 id="s2">2. Cara Membuka Aplikasi</h2>
-<ul>
-  <li><strong>Online (disarankan):</strong> buka <a href="https://naylaaurellia18-web.github.io/foodbridge-ai/">https://naylaaurellia18-web.github.io/foodbridge-ai/</a> di browser (Chrome/Edge).</li>
-  <li><strong>Offline (tanpa server):</strong> unduh/clone repo, lalu klik 2x file <code>website-statis/index.html</code>.</li>
-</ul>
-<div class="warn"><strong>Catatan:</strong> peta GIS (Leaflet/OpenStreetMap) memerlukan koneksi internet untuk memuat tile peta. Fitur data, login, dan AI Matching tetap berjalan tanpa internet.</div>
+<ol class="steps">
+  <li><strong>Buka URL</strong> demo: <a href="https://website-statis-ten.vercel.app/">https://website-statis-ten.vercel.app/</a> (Vercel) atau <a href="https://naylaaurellia18-web.github.io/foodbridge-ai/">GitHub Pages</a>.</li>
+  <li><strong>Login</strong> dengan akun demo (lihat bagian Akun) atau <strong>Daftar</strong> akun baru sesuai peran.</li>
+  <li>Menu di sidebar akan menyesuaikan <strong>peran</strong> yang login. Gunakan tombol menu (&#9776;) di ponsel.</li>
+</ol>
 
 <h2 id="s3">3. Akun &amp; Peran Pengguna</h2>
 <table>
   <tr><th>Peran</th><th>Username</th><th>Password</th><th>Keterangan</th></tr>
-  <tr><td>Admin</td><td><code>admin</code></td><td><code>123456</code></td><td>Akun demo bawaan (bisa langsung login).</td></tr>
-  <tr><td>Donor (Hotel/Restoran/Retail)</td><td><em>(buat sendiri)</em></td><td><em>(buat sendiri)</em></td><td>Daftar lewat tab <strong>Daftar</strong>, pilih peran Donor.</td></tr>
-  <tr><td>Panti Asuhan</td><td><em>(buat sendiri)</em></td><td><em>(buat sendiri)</em></td><td>Daftar lewat tab <strong>Daftar</strong>, pilih peran Panti Asuhan.</td></tr>
-  <tr><td>Petugas TPS</td><td><em>(buat sendiri)</em></td><td><em>(buat sendiri)</em></td><td>Daftar lewat tab <strong>Daftar</strong>, pilih peran Petugas TPS.</td></tr>
+  <tr><td>Admin</td><td><code>admin</code></td><td><code>123456</code></td><td>Kelola pengguna, verifikasi akun, jalankan AI Matching, kelola panti/TPS, pantau log.</td></tr>
+  <tr><td>Donor (SPPG MBG)</td><td><code>donor</code></td><td><code>donor123</code></td><td>Catat surplus makanan &amp; pantau alokasi/routing.</td></tr>
+  <tr><td>Penerima (Panti/Komunitas)</td><td><code>penerima</code></td><td><code>penerima123</code></td><td>Lihat alokasi masuk &amp; konfirmasi serah-terima dengan OTP.</td></tr>
+  <tr><td>Kurir</td><td><code>kurir</code></td><td><code>kurir123</code></td><td>Ambil (jemput), antar, dan selesaikan tugas pengantaran.</td></tr>
 </table>
-<p class="small">Data akun tersimpan di <em>localStorage</em> browser (perangkat/browser yang sama). Pada demo ini seluruh peran dapat mengakses menu yang tersedia; panduan di bawah menjelaskan tugas tiap peran.</p>
+<p class="small">Anda juga bisa mendaftar akun baru lewat tab <strong>Daftar</strong> (peran donor/penerima/kurir). Akun baru berstatus <em>menunggu verifikasi admin</em> sebelum bisa login. Data tersimpan per-browser (localStorage); Vercel juga menyinkronkan state data lewat <code>/api/state</code>.</p>
 
 <h2 id="s4">4. Panduan per Peran (Langkah Demi Langkah)</h2>
 
 <div class="role">
   <div class="role-head"><span class="role-tag">PERAN 1</span><h3 style="margin:0">Admin</h3></div>
-  <p><strong>Tujuan:</strong> memantau seluruh operasi dan mengelola data master.</p>
+  <p><strong>Tujuan:</strong> verifikasi pengguna, menjalankan matching, dan memantau distribusi.</p>
   <ol>
-    <li>Buka aplikasi &rarr; login dengan <code>admin</code> / <code>123456</code>.</li>
-    <li><strong>Beranda:</strong> lihat ringkasan statistik (porsi tersalur, porsi ke TPS, jumlah panti/TPS) dan aktivitas terbaru.</li>
-    <li><strong>Peta GIS:</strong> pantau sebaran marker Donor (hijau tua), Panti (biru), TPS (merah) pada peta.</li>
-    <li><strong>Kelola data:</strong> buka menu <em>Panti Asuhan</em> untuk menambah data panti (nama, kapasitas, kebutuhan, koordinat) dan menu <em>TPS</em> untuk menambah data TPS.</li>
-    <li><strong>Pantau distribusi:</strong> buka <em>Riwayat Log</em> untuk melihat seluruh keputusan (MATCHED/DELIVERED atau DISPOSED_TO_TPS) dan <em>Notifikasi</em> untuk info aktivitas terbaru.</li>
-    <li><strong>Ganti Sandi:</strong> ubah kata sandi akun admin bila diperlukan.</li>
-    <li><strong>Keluar:</strong> klik ikon/tombol keluar pada sidebar.</li>
+    <li>Login <code>admin</code> / <code>123456</code>.</li>
+    <li><strong>Beranda:</strong> pantau statistik (porsi layak tersalur, porsi ke TPS, penerima, total surplus) dan aktivitas terbaru.</li>
+    <li><strong>Pengguna:</strong> verifikasi akun baru yang mendaftar (status menjadi aktif).</li>
+    <li><strong>AI Matching:</strong> pilih surplus berstatus <em>READY_TO_MATCH</em> &rarr; klik <strong>Jalankan AI Matching</strong>. Sistem menghitung skor, memilih panti terbaik, membuat alokasi, menugaskan kurir, dan membuat OTP.</li>
+    <li><strong>Peta GIS:</strong> pantau sebaran Donor (hijau), Penerima (biru), TPS (merah).</li>
+    <li><strong>Kelola data:</strong> tambah/hapus data <em>Penerima (Panti)</em> dan <em>TPS</em>.</li>
+    <li><strong>Riwayat Log / Notifikasi:</strong> pantau jejak keputusan (MATCHED/DELIVERED/DISPOSED_TO_TPS) dan notifikasi.</li>
   </ol>
 </div>
 
@@ -106,142 +121,138 @@
   <div class="role-head"><span class="role-tag">PERAN 2</span><h3 style="margin:0">Donor (SPPG / Dapur MBG)</h3></div>
   <p><strong>Tujuan:</strong> melaporkan surplus makanan agar bisa disalurkan.</p>
   <ol>
-    <li>Buka aplikasi &rarr; tab <strong>Daftar</strong> &rarr; isi Nama, Username, Password, pilih peran <strong>Donor (SPPG MBG)</strong> &rarr; Daftar, lalu Login.</li>
+    <li>Login sebagai <code>donor</code> / <code>donor123</code> (atau daftar akun Donor lalu minta verifikasi admin).</li>
     <li>Buka menu <strong>Catat Surplus</strong>.</li>
-    <li>Isi form: pilih <em>Sumber Donor</em>, nama makanan, jumlah porsi, waktu produksi, waktu kedaluwarsa (expiry), kondisi (Layak / Tidak Layak), catatan (opsional) &rarr; klik <strong>Simpan Surplus</strong>.</li>
+    <li>Isi form: pilih <em>Sumber Donor (SPPG)</em>, nama makanan, porsi, jenis, waktu produksi, waktu kedaluwarsa, kondisi (Layak/Tidak Layak), foto (opsional), catatan &rarr; klik <strong>Simpan Surplus</strong>.</li>
     <li><strong>Hasil otomatis:</strong>
       <ul>
-        <li>Layak &amp; belum kedaluwarsa &rarr; status <code>READY_TO_MATCH</code> (siap di-matching).</li>
-        <li>Tidak layak / kedaluwarsa &rarr; otomatis dialihkan ke TPS terdekat, status <code>DISPOSED_TO_TPS</code> (tercatat di log &amp; notifikasi).</li>
+        <li>Layak &amp; belum kedaluwarsa &rarr; status <span class="pill">READY_TO_MATCH</span> (siap di-matching admin).</li>
+        <li>Tidak layak / kedaluwarsa &rarr; status <span class="pill">DISPOSED_TO_TPS</span> dan dicatat ke TPS terdekat.</li>
       </ul>
     </li>
-    <li>Buka menu <strong>AI Matching</strong> untuk memproses surplus layak (pilih surplus &rarr; jalankan matching) dan lihat panti rekomendasi.</li>
-    <li>Cek <strong>Notifikasi</strong> / <strong>Riwayat Log</strong> untuk memantau status penyaluran.</li>
+    <li>Buka <strong>Alokasi Saya</strong> untuk melihat status penyaluran (dialokasikan/dijemput/dikirim/selesai).</li>
   </ol>
 </div>
 
 <div class="role">
-  <div class="role-head"><span class="role-tag">PERAN 3</span><h3 style="margin:0">Panti Asuhan</h3></div>
-  <p><strong>Tujuan:</strong> menerima informasi surplus layak yang dialokasikan.</p>
+  <div class="role-head"><span class="role-tag">PERAN 3</span><h3 style="margin:0">Penerima (Panti/Komunitas)</h3></div>
+  <p><strong>Tujuan:</strong> menerima alokasi dan mengonfirmasi serah-terima.</p>
   <ol>
-    <li>Buka aplikasi &rarr; tab <strong>Daftar</strong> &rarr; isi data, pilih peran <strong>Panti Asuhan</strong> &rarr; Daftar, lalu Login.</li>
-    <li><strong>Beranda:</strong> lihat ringkasan porsi tersalur dan aktivitas terbaru.</li>
-    <li><strong>Peta GIS:</strong> lihat lokasi panti, donor, dan TPS di peta.</li>
-    <li><strong>Panti Asuhan (menu data):</strong> lihat/konfirmasi data panti (kapasitas, kebutuhan, koordinat). Tambah data panti bila belum terdaftar.</li>
-    <li><strong>Riwayat Log / Notifikasi:</strong> pantau makanan yang dialokasikan ke panti (status MATCHED/DELIVERED).</li>
-    <li><strong>Ganti Sandi:</strong> ubah kata sandi akun.</li>
+    <li>Login sebagai <code>penerima</code> / <code>penerima123</code>.</li>
+    <li>Buka <strong>Profil &amp; OTP</strong> untuk melihat/memperbarui profil penerima.</li>
+    <li>Saat ada alokasi masuk dan kurir sudah mengantar (status <em>dikirim</em>), masukkan <strong>OTP</strong> yang ditampilkan pada alokasi lalu klik <strong>Konfirmasi OTP</strong>.</li>
+    <li>Jika OTP benar, status menjadi <strong>selesai</strong> dan tercatat di log.</li>
   </ol>
 </div>
 
 <div class="role">
-  <div class="role-head"><span class="role-tag">PERAN 4</span><h3 style="margin:0">Petugas TPS</h3></div>
-  <p><strong>Tujuan:</strong> memantau surplus tidak layak yang dialihkan ke TPS.</p>
+  <div class="role-head"><span class="role-tag">PERAN 4</span><h3 style="margin:0">Kurir</h3></div>
+  <p><strong>Tujuan:</strong> menjemput dan mengantar surplus ke penerima.</p>
   <ol>
-    <li>Buka aplikasi &rarr; tab <strong>Daftar</strong> &rarr; isi data, pilih peran <strong>Petugas TPS</strong> &rarr; Daftar, lalu Login.</li>
-    <li><strong>Peta GIS:</strong> lihat lokasi TPS dan titik donor/panti.</li>
-    <li><strong>TPS (menu data):</strong> lihat/kelola data TPS (nama, area, koordinat). Tambah TPS bila perlu.</li>
-    <li><strong>Riwayat Log / Notifikasi:</strong> pantau surplus yang berstatus <code>DISPOSED_TO_TPS</code> (tidak layak/expired) beserta TPS tujuan &amp; jaraknya.</li>
-    <li><strong>Ganti Sandi:</strong> ubah kata sandi akun.</li>
+    <li>Login sebagai <code>kurir</code> / <code>kurir123</code>.</li>
+    <li>Buka <strong>Tugas Kurir</strong> untuk melihat tugas (makanan, asal donor, tujuan panti, jarak).</li>
+    <li>Klik <strong>Ambil / Jemput</strong> (status: dijemput) lalu <strong>Tandai Dikirim</strong> (status: dikirim).</li>
+    <li>Minta penerima memasukkan OTP untuk menyelesaikan serah-terima.</li>
   </ol>
 </div>
 
 <h2 id="s5">5. Alur Sistem (End-to-End)</h2>
-<ol>
-  <li>Donor mencatat surplus (nama, porsi, produksi, expiry, kondisi, lokasi).</li>
-  <li><strong>Filter kelayakan otomatis:</strong>
-    <ul>
-      <li><strong>LAYAK</strong> (belum kedaluwarsa &amp; kondisi layak) &rarr; status <code>READY_TO_MATCH</code>.</li>
-      <li><strong>TIDAK LAYAK / expired</strong> &rarr; sistem cari TPS terdekat (Haversine) &rarr; log <code>DISPOSED_TO_TPS</code>.</li>
-    </ul>
-  </li>
-  <li><strong>AI Matching</strong> (surplus layak): hitung skor top-3 panti &rarr; pilih skor tertinggi &rarr; log <code>DELIVERED</code>, status <code>MATCHED</code>.</li>
-  <li>Semua keputusan tampil di <strong>Riwayat Log</strong>, <strong>Notifikasi</strong>, dan <strong>Peta GIS</strong>.</li>
-</ol>
+<div class="flow">
+  <ol>
+    <li><strong>Donor (SPPG)</strong> mencatat surplus (nama, porsi, expiry, kondisi, foto/catatan).</li>
+    <li><strong>Filter kelayakan</strong> (otomatis):
+      <ul>
+        <li><strong>LAYAK</strong> (kondisi layak &amp; belum kedaluwarsa) &rarr; status <em>READY_TO_MATCH</em>.</li>
+        <li><strong>TIDAK LAYAK / EXPIRED</strong> &rarr; dialihkan ke <em>TPS terdekat</em> (Haversine) &amp; status <em>DISPOSED_TO_TPS</em> (ter-log).</li>
+      </ul>
+    </li>
+    <li><strong>AI Matching</strong> (admin): hitung skor kandidat panti, pilih top 3 (auto-pilih #1), buat <em>alokasi</em> + <em>OTP</em> + tugaskan kurir.</li>
+    <li><strong>Kurir</strong> mengambil (jemput) lalu mengantar ke penerima.</li>
+    <li><strong>Penerima</strong> mengonfirmasi dengan <strong>OTP</strong> &rarr; status selesai &amp; tercatat di log.</li>
+  </ol>
+</div>
 
 <h2 id="s6">6. Parameter AI Matching (Weighted Scoring)</h2>
-<p>AI menentukan penerima terbaik berdasarkan skor berbobot berikut:</p>
+<p>Skor total (0&ndash;100) dihitung dari 4 parameter. Kandidat diurutkan menurun dan sistem memilih peringkat #1.</p>
 <table>
-  <tr><th>Parameter</th><th>Bobot</th><th>Penjelasan</th></tr>
-  <tr><td>Urgensi kedaluwarsa (expiry)</td><td>35%</td><td>Makin dekat kedaluwarsa &rarr; prioritas makin tinggi.</td></tr>
-  <tr><td>Jarak (GIS/Haversine)</td><td>30%</td><td>Panti terdekat dari lokasi donor mendapat skor lebih tinggi.</td></tr>
-  <tr><td>Kebutuhan panti</td><td>20%</td><td>Kesesuaian jumlah porsi dengan kebutuhan panti.</td></tr>
-  <tr><td>Kapasitas distribusi</td><td>15%</td><td>Kemampuan panti menampung porsi surplus.</td></tr>
+  <tr><th>Parameter</th><th>Bobot</th><th>Logika</th></tr>
+  <tr><td>Expiry urgency</td><td>35%</td><td>Makin dekat waktu kedaluwarsa &rarr; skor makin tinggi (prioritas segera habis).</td></tr>
+  <tr><td>Jarak (GIS/Haversine)</td><td>30%</td><td>Makin dekat jarak donor &rarr; penerima &rarr; skor makin tinggi.</td></tr>
+  <tr><td>Kecocokan kebutuhan</td><td>20%</td><td>Porsi surplus dibanding kebutuhan harian panti.</td></tr>
+  <tr><td>Kapasitas</td><td>15%</td><td>Porsi harus muat dalam kapasitas penerima.</td></tr>
 </table>
-<p class="small">Rumus: <code>total = (expiry &times; 0.35) + (jarak &times; 0.30) + (kebutuhan &times; 0.20) + (kapasitas &times; 0.15)</code>. Sistem menampilkan top-3 dan otomatis memilih skor tertinggi.</p>
 
 <h2 id="s7">7. Daftar Menu &amp; Fungsinya</h2>
 <table>
-  <tr><th>Menu</th><th>Fungsi</th><th>Peran yang paling relevan</th></tr>
-  <tr><td>Beranda</td><td>Ringkasan statistik, alur sistem, aktivitas terbaru.</td><td>Semua peran</td></tr>
-  <tr><td>Peta GIS</td><td>Peta sebaran marker Donor, Panti, TPS (Leaflet/OSM) + legenda.</td><td>Semua peran</td></tr>
-  <tr><td>Catat Surplus</td><td>Form input surplus &amp; daftar surplus (proses matching / status).</td><td>Donor, Admin</td></tr>
-  <tr><td>AI Matching</td><td>Hitung &amp; tampilkan top-3 panti, keputusan otomatis.</td><td>Donor, Admin</td></tr>
-  <tr><td>Panti Asuhan</td><td>Daftar &amp; kelola data panti (kapasitas, kebutuhan, koordinat).</td><td>Panti Asuhan, Admin</td></tr>
-  <tr><td>TPS</td><td>Daftar &amp; kelola data TPS (koordinat).</td><td>Petugas TPS, Admin</td></tr>
-  <tr><td>Riwayat Log</td><td>Tabel riwayat distribusi (log keputusan).</td><td>Semua peran</td></tr>
-  <tr><td>Notifikasi</td><td>Notifikasi aktivitas &amp; tandai dibaca.</td><td>Semua peran</td></tr>
-  <tr><td>Ganti Sandi</td><td>Ubah kata sandi akun.</td><td>Semua peran</td></tr>
+  <tr><th>Menu</th><th>Peran</th><th>Fungsi</th></tr>
+  <tr><td>Beranda</td><td>Semua</td><td>Ringkasan statistik dan aktivitas terbaru.</td></tr>
+  <tr><td>Peta GIS</td><td>Semua</td><td>Peta Leaflet/OSM menampilkan marker Donor (hijau), Penerima (biru), TPS (merah).</td></tr>
+  <tr><td>Catat Surplus</td><td>Donor</td><td>Form input surplus + tabel daftar surplus masuk.</td></tr>
+  <tr><td>Alokasi Saya</td><td>Donor</td><td>Melihat status alokasi/routing surplus milik donor.</td></tr>
+  <tr><td>AI Matching</td><td>Admin</td><td>Jalankan matching untuk surplus READY_TO_MATCH; hasil top-3 + keputusan + OTP/kurir.</td></tr>
+  <tr><td>Profil &amp; OTP</td><td>Penerima</td><td>Profil penerima dan konfirmasi OTP serah-terima.</td></tr>
+  <tr><td>Tugas Kurir</td><td>Kurir</td><td>Ambil, antar, dan selesaikan tugas pengantaran.</td></tr>
+  <tr><td>Pengguna</td><td>Admin</td><td>Verifikasi akun pengguna baru.</td></tr>
+  <tr><td>Penerima / TPS</td><td>Admin</td><td>CRUD data master panti penerima dan TPS.</td></tr>
+  <tr><td>Riwayat Log</td><td>Admin</td><td>Catatan distribusi (DELIVERED / DISPOSED_TO_TPS) + alasan &amp; jarak.</td></tr>
+  <tr><td>Notifikasi</td><td>Semua</td><td>Notifikasi aktivitas (surplus layak/tidak layak, matching, tugas kurir, OTP).</td></tr>
+  <tr><td>Ganti Sandi</td><td>Semua</td><td>Ubah kata sandi akun yang sedang login.</td></tr>
 </table>
 
 <h2 id="s8">8. Data Seed Awal</h2>
+<p>Saat pertama kali dibuka (localStorage kosong), aplikasi mengisi data contoh (Jakarta Timur, koordinat demo/publik):</p>
 <ul>
-  <li><strong>3 Donor (contoh, hotel/restoran/retail):</strong> Hotel Gran Melia (Kuningan, contoh), Restoran Sederhana Matraman, Supermarket Retail Cakung.</li>
-  <li><strong>5 Panti (lokasi nyata Jakarta Timur):</strong> Panti Istana Yatim YDKJT (Cakung) &mdash; <em>contoh nyata pengalihan MBG saat PJJ</em>, Panti Yatim &amp; Dhuafa Mizan Amanah (Pondok Bambu), PYI Yatim &amp; Zakat Cab. Kebon Pala Halim, Panti Yatim Indonesia Cab. Rawamangun, Panti Yatim Indonesia Cab. Duren Sawit. (kapasitas/kebutuhan = contoh).</li>
-  <li><strong>3 TPS (contoh area Jakarta Timur):</strong> TPS Cakung, TPS Matraman, TPS Duren Sawit.</li>
+  <li><strong>4 Donor SPPG (demo):</strong> SPPG Cakung, SPPG Rawamangun, SPPG Duren Sawit, SPPG Makasar.</li>
+  <li><strong>5 Penerima (panti nyata):</strong> Panti Istana Yatim YDKJT (Cakung), Panti Yatim &amp; Dhuafa Mizan Amanah (Pondok Bambu), PYI Yatim &amp; Zakat Cab. Kebon Pala Halim, Panti Yatim Indonesia Cab. Rawamangun, Panti Yatim Indonesia Cab. Duren Sawit. <span class="small">(Kapasitas/kebutuhan bersifat contoh.)</span></li>
+  <li><strong>3 TPS (contoh):</strong> TPS Cakung, TPS Matraman, TPS Duren Sawit.</li>
 </ul>
-<div class="warn"><strong>Catatan data demo:</strong> nama/koordinat panti bersumber dari listing publik; kapasitas/kebutuhan porsi dan titik donor/TPS adalah data contoh untuk simulasi. Untuk reset data ke seed awal: hapus Local Storage/data situs browser lalu muat ulang.</div>
+<p class="small">Data yang Anda tambahkan/ubah disimpan di browser dan akan tetap ada sampai localStorage dibersihkan.</p>
 
-<h2 id="s9">9. Tangkapan Layar Antarmuka (Screenshot)</h2>
-<p>Tangkapan layar berikut menampilkan tiap halaman utama (per peran/fitur).</p>
+<h2 id="s9">9. Tangkapan Layar Antarmuka</h2>
+<p class="small">Screenshot di bawah adalah tampilan demo statis FoodBridge AI (dapat diganti dengan screenshot terbaru bila UI berubah).</p>
 
-<h3>9.1 Semua Peran &mdash; Login / Register</h3>
-<div class="shot"><b>Gambar 1 &mdash; Login / Register (pilih peran: Donor / Panti / Petugas TPS / Admin)</b><br><img src="screenshots/01-login.png" alt="Login Register" style="width:100%;margin-top:10px;border:1px solid #dbe6e0;border-radius:6px"></div>
-
-<h3>9.2 Admin &mdash; Beranda</h3>
-<div class="shot"><b>Gambar 2 &mdash; Beranda (ringkasan statistik &amp; aktivitas terbaru)</b><br><img src="screenshots/02-beranda-admin.png" alt="Beranda Admin" style="width:100%;margin-top:10px;border:1px solid #dbe6e0;border-radius:6px"></div>
-
-<h3>9.3 Semua Peran &mdash; Peta GIS</h3>
-<div class="shot"><b>Gambar 3 &mdash; Peta GIS (marker Donor / Panti / TPS)</b><br><img src="screenshots/03-gis.png" alt="Peta GIS" style="width:100%;margin-top:10px;border:1px solid #dbe6e0;border-radius:6px"></div>
-
-<h3>9.4 Donor &mdash; Catat Surplus Makanan</h3>
-<div class="shot"><b>Gambar 4 &mdash; Form Catat Surplus (Donor SPPG)</b><br><img src="screenshots/04-catat-surplus-donor.png" alt="Catat Surplus Donor" style="width:100%;margin-top:10px;border:1px solid #dbe6e0;border-radius:6px"></div>
-
-<h3>9.5 Donor/Admin &mdash; AI Matching</h3>
-<div class="shot"><b>Gambar 5 &mdash; AI Matching (top-3 panti &amp; keputusan otomatis)</b><br><img src="screenshots/05-matching.png" alt="AI Matching" style="width:100%;margin-top:10px;border:1px solid #dbe6e0;border-radius:6px"></div>
-
-<h3>9.6 Panti Asuhan &mdash; Data Panti</h3>
-<div class="shot"><b>Gambar 6 &mdash; Data Panti Asuhan (kapasitas, kebutuhan, koordinat)</b><br><img src="screenshots/06-panti.png" alt="Data Panti" style="width:100%;margin-top:10px;border:1px solid #dbe6e0;border-radius:6px"></div>
-
-<h3>9.7 Petugas TPS &mdash; Data TPS</h3>
-<div class="shot"><b>Gambar 7 &mdash; Data TPS (lokasi &amp; kelola TPS)</b><br><img src="screenshots/07-tps.png" alt="Data TPS" style="width:100%;margin-top:10px;border:1px solid #dbe6e0;border-radius:6px"></div>
-
-<h3>9.8 Semua Peran &mdash; Riwayat Log &amp; Notifikasi</h3>
-<div class="shot"><b>Gambar 8 &mdash; Riwayat Log Distribusi</b><br><img src="screenshots/08-riwayat-log.png" alt="Riwayat Log" style="width:100%;margin-top:10px;border:1px solid #dbe6e0;border-radius:6px"></div>
-<div class="shot"><b>Gambar 9 &mdash; Notifikasi</b><br><img src="screenshots/09-notifikasi.png" alt="Notifikasi" style="width:100%;margin-top:10px;border:1px solid #dbe6e0;border-radius:6px"></div>
+<h3>9.1 Login</h3>
+<div class="shot"><b>Gambar 1 &mdash; Halaman Login</b><img src="screenshots/01-login.png" alt="Halaman login"></div>
+<h3>9.2 Beranda (Admin)</h3>
+<div class="shot"><b>Gambar 2 &mdash; Beranda / Dashboard</b><img src="screenshots/02-beranda-admin.png" alt="Beranda admin"></div>
+<h3>9.3 Peta GIS</h3>
+<div class="shot"><b>Gambar 3 &mdash; Peta GIS (donor/penerima/TPS)</b><img src="screenshots/03-gis.png" alt="Peta GIS"></div>
+<h3>9.4 Catat Surplus (Donor)</h3>
+<div class="shot"><b>Gambar 4 &mdash; Form Catat Surplus</b><img src="screenshots/04-catat-surplus-donor.png" alt="Catat surplus"></div>
+<h3>9.5 AI Matching</h3>
+<div class="shot"><b>Gambar 5 &mdash; Hasil AI Matching (Top-3)</b><img src="screenshots/05-matching.png" alt="AI Matching"></div>
+<h3>9.6 Data Penerima</h3>
+<div class="shot"><b>Gambar 6 &mdash; Data Penerima/Panti</b><img src="screenshots/06-panti.png" alt="Data panti"></div>
+<h3>9.7 Data TPS</h3>
+<div class="shot"><b>Gambar 7 &mdash; Data TPS</b><img src="screenshots/07-tps.png" alt="Data TPS"></div>
+<h3>9.8 Riwayat Log &amp; Notifikasi</h3>
+<div class="shot"><b>Gambar 8 &mdash; Riwayat Log</b><img src="screenshots/08-riwayat-log.png" alt="Riwayat log"></div>
+<div class="shot"><b>Gambar 9 &mdash; Notifikasi</b><img src="screenshots/09-notifikasi.png" alt="Notifikasi"></div>
 
 <h2 id="s10">10. Troubleshooting / FAQ</h2>
-<p><strong>Q: Kenapa peta GIS tidak muncul (blank/abu-abu)?</strong><br>
-A: Pastikan perangkat terhubung ke internet. Peta Leaflet memuat tile dari OpenStreetMap secara online. Fitur lain tetap berfungsi.</p>
-<p><strong>Q: Data yang saya input hilang setelah menutup browser?</strong><br>
-A: Data disimpan di <em>localStorage</em> browser. Jika data situs/cache dihapus, data reset ke seed awal. Jangan pakai Incognito.</p>
-<p><strong>Q: Cara reset data ke kondisi awal?</strong><br>
-A: Hapus data situs (Cookies &amp; Site Data/Local Storage) untuk domain aplikasi, lalu muat ulang.</p>
-<p><strong>Q: Surplus langsung masuk TPS padahal pilih "Layak"?</strong><br>
-A: Sistem juga mengecek expiry. Jika waktu kedaluwarsa sudah lewat, otomatis dianggap TIDAK_LAYAK.</p>
-<p><strong>Q: Bisa jalan tanpa internet?</strong><br>
-A: Bisa buka <code>website-statis/index.html</code> secara lokal. Peta GIS butuh internet; fitur lain tetap jalan.</p>
-<p><strong>Q: Bagaimana menambah akun/panti/TPS?</strong><br>
-A: Akun: tab <strong>Daftar</strong>. Panti/TPS: menu <strong>Panti Asuhan</strong> / <strong>TPS</strong> &rarr; isi form tambah data.</p>
+<table>
+  <tr><th>Masalah</th><th>Penyebab umum</th><th>Solusi</th></tr>
+  <tr><td>Tidak bisa login (akun baru)</td><td>Akun berstatus menunggu verifikasi.</td><td>Login sebagai <code>admin</code> &rarr; menu <strong>Pengguna</strong> &rarr; Verifikasi.</td></tr>
+  <tr><td>Peta kosong / tidak tampil</td><td>Tidak ada koneksi internet (tile peta butuh CDN/OSM).</td><td>Pastikan internet aktif lalu muat ulang halaman.</td></tr>
+  <tr><td>Data hilang / ingin reset</td><td>Data tersimpan di localStorage browser.</td><td>Hapus localStorage situs ini (DevTools &gt; Application &gt; Local Storage) lalu refresh.</td></tr>
+  <tr><td>Tombol "Jalankan AI Matching" tidak memproses</td><td>Tidak ada surplus berstatus READY_TO_MATCH.</td><td>Catat surplus layak (belum expired) dari menu Catat Surplus.</td></tr>
+  <tr><td>OTP salah</td><td>Kode tidak cocok.</td><td>Salin OTP yang tampil pada alokasi penerima (demo) lalu masukkan kembali.</td></tr>
+</table>
 
 <h2 id="s11">11. Catatan Teknis</h2>
 <ul>
-  <li><strong>Demo statis:</strong> HTML + CSS + JavaScript murni, tanpa backend/server.</li>
-  <li><strong>Penyimpanan:</strong> localStorage browser (per perangkat &amp; browser). Hapus data browser = reset ke seed awal.</li>
-  <li><strong>Peta:</strong> Leaflet + OpenStreetMap (tile online), perhitungan jarak Haversine.</li>
-  <li><strong>Repo:</strong> juga menyertakan versi full-stack (FastAPI + SQLite + React/Vite) beserta unit test AI matching &amp; kelayakan.</li>
+  <li><strong>Front-end:</strong> HTML + CSS + JavaScript murni, 1 halaman (<code>index.html</code>).</li>
+  <li><strong>Peta:</strong> Leaflet + OpenStreetMap (CDN). Jarak dihitung dengan rumus <em>Haversine</em>.</li>
+  <li><strong>Penyimpanan demo:</strong> <code>localStorage</code> browser; deployment Vercel memiliki endpoint <code>/api/state</code> (Node.js serverless, file <code>/tmp</code>) untuk sinkronisasi state sederhana.</li>
+  <li><strong>Backend lokal (opsional, tanpa Docker):</strong> FastAPI + SQLite &mdash; jalankan <code>run_backend_local.cmd</code> / <code>.ps1</code> (lihat README).</li>
+  <li><strong>Keamanan demo:</strong> akun &amp; OTP disederhanakan untuk keperluan demo/presentasi (bukan produksi).</li>
 </ul>
 
-<p class="small" style="margin-top:28px;border-top:1px solid #dbe6e0;padding-top:10px;">FoodBridge AI &middot; Manual Book v1.2 &middot; <a href="https://github.com/naylaaurellia18-web/foodbridge-ai">https://github.com/naylaaurellia18-web/foodbridge-ai</a></p>
+<div class="footer">
+  <div>FoodBridge AI &middot; Manual Book v1.3</div>
+  <div>Demo Statis (localStorage + Vercel state API)</div>
+</div>
 
+</div>
 </body>
 </html>
