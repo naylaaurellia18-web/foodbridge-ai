@@ -80,7 +80,10 @@ Demo statis ada di `website-statis/`. Jika di-deploy ke Vercel, folder `website-
 
 `app.js` memakai localStorage sebagai cache, lalu sinkron ke `/api/state` saat tersedia. Akun/login tetap disimpan per-browser (tidak ikut tersinkron).
 
-Catatan: penyimpanan serverless memakai file `/tmp` sehingga bersifat sementara per instance. Untuk data permanen lintas instance, tambahkan Vercel KV/Postgres lalu sesuaikan `website-statis/lib/state-store.js`.
+Penyimpanan state (`website-statis/lib/state-store.js`):
+- **Permanen (aktif):** project Vercel terhubung ke **Turso** (`database-copper-jacket`) lewat env `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`; tabel `fb_state` menyimpan satu baris JSON state. Cek status lewat `GET /api/health` (`storage.mode` = `turso`, `persistent: true`).
+- **Opsional:** bila `KV_REST_API_URL` + `KV_REST_API_TOKEN` tersedia (Vercel KV), dipakai sebagai alternatif permanen.
+- **Fallback lokal:** file `/tmp` (sementara per instance) bila tidak ada env database; data demo tetap bisa dipakai lewat localStorage browser masing-masing.
 
 GitHub Pages tetap bisa memakai demo statis tanpa API; sinkronisasi dilewati bila endpoint `/api/state` tidak ada.
 

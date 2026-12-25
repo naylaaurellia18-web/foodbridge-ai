@@ -1,0 +1,7 @@
+﻿{
+    "private":  true,
+    "name":  "foodbridge-website-statis",
+    "dependencies":  {
+                         "@libsql/client":  "^0.15.0"
+                     }
+}

@@ -1,5 +1,6 @@
-const { send } = require('../lib/state-store');
+const { send, storageInfo } = require('../lib/state-store');
 
-module.exports = function handler(req, res) {
-  send(res, 200, { status: 'ok', service: 'foodbridge-state-api' });
+module.exports = async function handler(req, res) {
+  const info = await storageInfo();
+  send(res, 200, { status: 'ok', service: 'foodbridge-state-api', storage: info });
 };
